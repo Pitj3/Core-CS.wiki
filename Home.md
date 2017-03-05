@@ -1,50 +1,52 @@
+# Current Editor
+![EditorWIP](http://i.imgur.com/ti1zzyQ.png)
+
 # Sample Application
 
 ```csharp
 public class Game : CoreApplication
+{
+    public Game(uint width = 800, uint height = 600, string title = "Core Application", bool fullscreen = false, bool vsync = true) : base(width, height, title, fullscreen, vsync)
     {
-        public Game(uint width = 800, uint height = 600, string title = "Core Application", bool fullscreen = false, bool vsync = true) : base(width, height, title, fullscreen, vsync)
-        {
             
-        }
-
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-
-            SceneManager.LoadScene("Game");
-        }
-
-        protected override void OnUpdateFrame(FrameEventArgs e)
-        {
-            base.OnUpdateFrame(e);
-        }
-
-        protected override void OnRenderFrame(FrameEventArgs e)
-        {
-            base.OnRenderFrame(e);
-
-            SwapBuffers();
-        }
-
-        protected override void OnClosed(EventArgs e)
-        {
-            base.OnClosed(e);
-        }
     }
+
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+
+        SceneManager.LoadScene("Game");
+    }
+
+    protected override void OnUpdateFrame(FrameEventArgs e)
+    {
+        base.OnUpdateFrame(e);
+    }
+
+    protected override void OnRenderFrame(FrameEventArgs e)
+    {
+        base.OnRenderFrame(e);
+
+        SwapBuffers();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+            base.OnClosed(e);
+    }
+}
 ```
 
 ```csharp
 class Program
+{
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
-        {
+        Game app = new Game(1280, 720);
 
-            Game app = new Game(1280, 720);
-
-            app.Run();
-        }
+        app.Run();
     }
+}
 ```
 
 # Adding objects to scene
